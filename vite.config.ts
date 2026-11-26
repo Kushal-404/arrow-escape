@@ -6,7 +6,9 @@ export default defineConfig({
   build: {
     chunkSizeWarningLimit: 1500,
     rollupOptions: {
-      output: { manualChunks: { phaser: ['phaser'] } },
+      output: {
+        manualChunks: (id: string) => (id.includes('node_modules/phaser') ? 'phaser' : undefined),
+      },
     },
   },
   test: { environment: 'node', include: ['src/**/*.test.ts'] },
