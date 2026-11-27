@@ -1,3 +1,5 @@
+import { save } from './store';
+
 export const COLORS = {
   background: 0x10131c,
   board: 0x202638,
@@ -26,5 +28,6 @@ export const HUD_BOTTOM = 96;
 export const BOARD_MARGIN = 20;
 
 export function prefersReducedMotion(): boolean {
+  if (save.data.settings.reducedMotion) return true;
   return typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 }
