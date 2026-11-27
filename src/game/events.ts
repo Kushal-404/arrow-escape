@@ -41,3 +41,9 @@ export const EVT = {
   sceneChanged: 'scene:changed',
   announce: 'a11y:announce',
 } as const;
+
+export const UI_EVT = {
+  openSettings: 'ui:open-settings',
+  settingsChanged: 'ui:settings-changed',
+  openLevels: 'ui:open-levels',
+} as const;
