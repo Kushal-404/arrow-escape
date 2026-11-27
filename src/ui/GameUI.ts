@@ -1,4 +1,5 @@
-import { bus, CompleteInfo, EVT, LevelInfo, StateInfo } from '../game/events';
+import { save } from '../game/store';
+import { bus, CompleteInfo, EVT, LevelInfo, StateInfo, UI_EVT } from '../game/events';
 
 /** HTML heads-up display, completion overlay and screen-reader announcements for the game scene. */
 export class GameUI {
@@ -23,7 +24,7 @@ export class GameUI {
           <div class="hud-level"></div>
           <div class="hud-stats" aria-hidden="true"></div>
         </div>
-        <span class="hud-spacer"></span>
+        <button data-act="settings" aria-label="Settings and pause (Esc)">⚙</button>
       </header>
       <footer class="hud-bottom">
         <button data-act="undo" aria-label="Undo last move (U)">↶ <span>Undo</span></button>
@@ -75,7 +76,8 @@ export class GameUI {
     bus.on(EVT.restart, () => (this.overlay.hidden = true));
     bus.on(EVT.complete, (c: CompleteInfo) => {
       this.overlayTitle.textContent = `Level ${c.level} complete`;
-      this.overlayStats.textContent = `${c.moves} moves · ${c.blocked} blocked attempt${c.blocked === 1 ? '' : 's'}`;
+      const best = save.data.completed[c.level]?.bestMoves;
+      this.overlayStats.textContent = `${c.moves} moves · ${c.blocked} blocked attempt${c.blocked === 1 ? '' : 's'}` + (best !== undefined ? ` · best ${best}` : '');
       this.overlay.hidden = false;
       (this.q('[data-act="next"]') as HTMLButtonElement).focus();
     });
@@ -87,7 +89,7 @@ export class GameUI {
 
   private handle(act: string): void {
     const map: Record<string, string> = {
-      undo: EVT.cmdUndo, hint: EVT.cmdHint, restart: EVT.cmdRestart, menu: EVT.cmdMenu, next: EVT.cmdNext,
+      undo: EVT.cmdUndo, hint: EVT.cmdHint, restart: EVT.cmdRestart, menu: EVT.cmdMenu, next: EVT.cmdNext, settings: UI_EVT.openSettings,
     };
     if (act === 'replay') {
       this.overlay.hidden = true;

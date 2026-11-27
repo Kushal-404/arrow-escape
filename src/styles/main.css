@@ -122,3 +122,30 @@ button.primary:hover:not(:disabled) { background: #7ae0b3; }
 .tagline { color: var(--muted); margin: 18px 0 32px; }
 .menu-actions { display: flex; flex-direction: column; gap: 12px; align-items: center; }
 .menu-actions button { width: min(260px, 80vw); min-height: 54px; font-size: 1.05rem; }
+.hint { color: var(--muted); font-size: 0.8rem; max-width: 34ch; margin: 28px auto 0; line-height: 1.5; }
+@media (pointer: coarse) { .hint { display: none; } }
+
+/* ---------- Modal dialogs ---------- */
+dialog.modal {
+  border: 0; padding: 0; background: transparent; color: var(--text);
+  max-width: 100vw; max-height: 100vh; overflow: visible;
+}
+dialog.modal::backdrop { background: rgba(16, 19, 28, 0.75); backdrop-filter: blur(4px); }
+dialog.modal .card { text-align: left; max-height: calc(100vh - 40px); overflow: auto; }
+dialog.modal .card h2 { text-align: center; margin-bottom: 18px; }
+.card.wide { width: min(420px, calc(100vw - 32px)); }
+.rows { display: flex; flex-direction: column; gap: 4px; margin-bottom: 18px; }
+.row { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 12px 4px; min-height: 56px; cursor: pointer; }
+.row small { display: block; color: var(--muted); margin-top: 2px; }
+.row input { appearance: none; width: 52px; height: 30px; border-radius: 999px; background: var(--tile); border: 1px solid var(--edge); position: relative; cursor: pointer; flex: none; transition: background 0.15s; }
+.row input::after { content: ""; position: absolute; top: 3px; left: 3px; width: 22px; height: 22px; border-radius: 50%; background: var(--text); transition: transform 0.15s; }
+.row input:checked { background: var(--success); border-color: var(--success); }
+.row input:checked::after { transform: translateX(22px); background: #0c1a14; }
+.row input:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+button.danger { color: #ff8a8a; }
+
+.level-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 18px; }
+.lvl { position: relative; padding: 0; min-height: 60px; font-weight: 700; font-size: 1.05rem; font-variant-numeric: tabular-nums; }
+.lvl i { position: absolute; top: 4px; right: 6px; font-size: 0.7rem; font-style: normal; color: var(--muted); }
+.lvl.done { border-color: var(--success); }
+.lvl.done i { color: var(--success); }

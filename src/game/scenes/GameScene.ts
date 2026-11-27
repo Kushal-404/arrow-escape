@@ -4,7 +4,7 @@ import { generateCampaignLevel } from '../systems/LevelGenerator';
 import { GameSession } from '../systems/GameSession';
 import { findHint } from '../systems/PuzzleSolver';
 import { TIER_LABELS, tierForLevel } from '../systems/Difficulty';
-import { bus, EVT, LevelInfo, StateInfo } from '../events';
+import { bus, EVT, LevelInfo, StateInfo, UI_EVT } from '../events';
 import { BOARD_MARGIN, COLORS, FONT, HUD_BOTTOM, HUD_TOP, prefersReducedMotion } from '../theme';
 
 const UNIT = 100; // arrow views are authored at 100px and scaled to the cell size
@@ -384,6 +384,7 @@ export class GameScene extends Phaser.Scene {
   }
 
   private onKey(e: KeyboardEvent): void {
+    if (document.querySelector('dialog[open]') || document.querySelector('.overlay:not([hidden])')) return;
     const keyDir: Record<string, Direction> = {
       ArrowUp: 'up', ArrowDown: 'down', ArrowLeft: 'left', ArrowRight: 'right',
       w: 'up', s: 'down', a: 'left', d: 'right',
@@ -400,6 +401,6 @@ export class GameScene extends Phaser.Scene {
     } else if (k === 'h') this.showHint();
     else if (k === 'u' || ((e.ctrlKey || e.metaKey) && k === 'z')) { e.preventDefault(); this.undo(); }
     else if (k === 'r') this.restart();
-    else if (k === 'Escape') bus.emit(EVT.cmdMenu);
+    else if (k === 'Escape') bus.emit(UI_EVT.openSettings);
   }
 }
