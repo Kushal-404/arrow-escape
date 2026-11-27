@@ -56,9 +56,4 @@ src/
 ```
 Game rules, generation and persistence are plain TypeScript with unit tests and no Phaser dependency.
 
-## Deployment (GitHub Pages)
-1. Push to GitHub on the `main` branch.
-2. Repo **Settings > Pages > Source: GitHub Actions**.
-3. The `Deploy to GitHub Pages` workflow tests, builds and publishes on every push to `main`.
 
-The Vite `base` is `./`, so the build also works on Netlify or Vercel unchanged.
